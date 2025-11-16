@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Rental Booking System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      text-align: center;
+    }
+
+    header {
+      padding: 50px 20px 20px;
+    }
+    header h1 {
+      font-size: 42px;
+      margin: 0;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    /* Button base styles */
+    .btn {
+      font-size: 18px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      padding: 12px 30px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      background: #fff;
+      color: #764ba2;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #764ba2;
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      display: none;
+      max-width: 500px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.3);
+      text-align: left;
+    }
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    form label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+    form input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    form button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: #764ba2;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    form button:hover {
+      background: #764ba2;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Page Header -->
+  <header>
+    <h1>Car Rental Booking Application</h1>
+    <div class="buttons">
+      <a href="#" class="btn" onclick="openRegister()">Register a Car</a>
+      <form action="seeallcars" style="display:inline;">
+        <button type="submit" class="btn">See All Available Cars</button>
+      </form>
+      <form action="adminmonitor" style="display:inline;">
+        <button type="submit" class="btn">Admin</button>
+      </form>
+    </div>
+  </header>
+  
+  
+  <!-- Registration Section -->
+  <div class="container" id="registerSection">
+    <h2>Car Registration Form</h2>
+    <form id="carForm" action="registercar" method="POST">
+      <label for="carid">Car ID</label>
+      <input type="text" id="carid" name="carid" required>
+
+      <label for="carname">Car Name</label>
+      <input type="text" id="carname" name="carname" required>
+
+      <label for="carmodel">Car Model</label>
+      <input type="text" id="carmodel" name="carmodel" required>
+
+      <label for="carnumber">Car Number</label>
+      <input type="text" id="carnumber" name="carnumber" required>
+      
+      <label for="ownername">Owner Name</label>
+      <input type="text" id="ownername" name="ownername" required>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+
+  <script>
+    function openRegister() {
+      document.getElementById("registerSection").style.display = "block";
+      window.scrollTo({ top: document.getElementById("registerSection").offsetTop, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
